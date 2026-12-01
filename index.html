@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CheckFirst</title>
+  <meta name="description" content="A phone-friendly web page that helps older adults tell whether a text or email is a scam, and practice spotting scams safely.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>CheckFirst</h1>
+      <p class="pitch">A phone-friendly web page that helps older adults tell whether a text or email is a scam, and practice spotting scams safely.</p>
+      <a class="button" href="https://e190finalproject-production.up.railway.app">Try the live app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <h2 id="demo-title">Watch the demo</h2>
+        <div class="video">
+          <!-- When the video exists: delete the placeholder <p> and uncomment the iframe,
+               replacing VIDEO_ID with the ID from the YouTube URL.
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+            title="CheckFirst demo video"
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          -->
+          <p class="video-placeholder">[ASK ME: YouTube link]</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <h2 id="problem-title">The problem</h2>
+        <p>Older adults, especially those living alone or far from family, are top targets for scam texts and phishing emails. When one arrives, the people they'd normally ask aren't always available to help.</p>
+        <p>CheckFirst aims to take away the fear and paranoia these scams cause, and to build digital literacy along the way.</p>
+        <p>Existing tools like carrier spam filters and email filters catch some of these messages, but they work silently, aren't built for older users, or ask for broad access to the phone and its data.</p>
+
+        <dl class="stats">
+          <div>
+            <dt>$3.4 billion</dt>
+            <dd>lost by people over 60 in 2023, an almost 11% increase on 2022</dd>
+          </div>
+          <div>
+            <dt>$33,915</dt>
+            <dd>average loss per complaint</dd>
+          </div>
+        </dl>
+        <p class="source">Losses reported to the FBI. Source: <a href="https://www.ic3.gov/AnnualReport/Reports/2023_IC3ElderFraudReport.pdf">FBI IC3, 2023 Elder Fraud Report</a> (PDF).</p>
+
+        <h3>Point of view</h3>
+        <p class="pov">Older adults who live alone or far from family need a scam check they can trust, because a checker that warns about everything only adds to their fear and teaches them to ignore real warnings.</p>
+
+        <h3>What I heard</h3>
+        <p>Older users described a sense of fear whenever an unknown message arrives. They can't ask their children often, so they feel helpless.</p>
+      </div>
+    </section>
+
+    <section id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>
+            <img src="images/step-paste.jpg" alt="CheckFirst on a phone: a Check this message button above a How to copy a message card, with Text message and Email tabs, three numbered copy steps, and the warning signs CheckFirst looks for." width="640" height="1387" loading="lazy" decoding="async">
+            <h3>Paste the message</h3>
+            <p>Copy a suspicious text or email and paste it into CheckFirst. Instructions beside the box show, step by step, how to copy a text or an email over.</p>
+          </li>
+          <li>
+            <img src="images/step-answer.jpg" alt="A result reading No warning signs found, with the note That doesn't mean it's safe for sure, followed by numbered reasons: the message is a promotion from H&amp;M, and the shortened link goes to H&amp;M's official website." width="640" height="1387" loading="lazy" decoding="async">
+            <h3>Get a clear answer</h3>
+            <p>One of three answers: <strong>Likely scam</strong>, <strong>Be careful</strong>, or <strong>No warning signs found</strong>. Each comes with 2–3 reasons in plain words and one safe next step. CheckFirst never says a message is “safe,” and never gives out a phone number. Instead it points you to the company’s own app, or the number on your card or a bill.</p>
+          </li>
+          <li>
+            <img src="images/step-links.jpg" alt="The link check for a shortened H&amp;M link, noting Google hasn't flagged this link yet and new scam links often aren't listed, followed by a What to do card advising opening H&amp;M's official app or website instead of tapping the link." width="640" height="1387" loading="lazy" decoding="async">
+            <h3>Links are checked for you</h3>
+            <p>Before answering, CheckFirst follows each link to find out where it really goes and whether it still works, so you never have to tap it. It only asks for the link’s headers and never opens the page. Both the original link and where it ends up are checked against Google Safe Browsing. If Google flags either one, the answer is always Likely scam.</p>
+          </li>
+          <li>
+            <img src="images/step-practice.jpg" alt="A practice email about a monthly bank statement, answered correctly: You got it! This one is real. It doesn't rush you, ask for anything or include a link to tap." width="640" height="1387" loading="lazy" decoding="async">
+            <h3>Practice spotting scams</h3>
+            <p>Read an example message and answer “Scam” or “Not a scam.” You’ll see which warning signs you caught or missed, your score so far, and the kind of message you most often miss.</p>
+          </li>
+        </ol>
+
+        <h3>Private by design</h3>
+        <p>No account and no access to your phone, inbox or contacts. CheckFirst never saves the text of a message you check. It saves only the time, the answer and a short topic, like “Text about a package.”</p>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title">How it got here</h2>
+        <p>CheckFirst started as a bigger idea and got sharper with every round of feedback.</p>
+
+        <ol class="timeline">
+          <li>
+            <p class="date"><time datetime="2026-10-29">Oct 29</time></p>
+            <h3>The idea</h3>
+            <p>I wanted to build something my own grandparents would use. They live a 16-hour flight away, and since I left for college I can’t help them with technology the way I used to. My first proposal had three parts: a scam checker, a practice mode, and a place to ask any tech question in your own words.</p>
+          </li>
+          <li>
+            <p class="date"><time datetime="2026-11-04">Nov 4</time></p>
+            <h3>Project presentation</h3>
+            <p>I presented the idea and a clickable prototype in class. My classmates’ main advice was to focus: make it about scams, not general tech help. I cut the tech-questions section.</p>
+          </li>
+          <li>
+            <p class="date"><time datetime="2026-11-15">Nov 15</time>–<time datetime="2026-11-16">16</time></p>
+            <h3>From prototype to live website</h3>
+            <p>I reworked the clickable prototype and showed it to professors, who suggested making the Check and Practice sections larger and clearer, and adding a slider for larger text. Then I built and deployed the first live version, and redesigned it to work on both phones and laptops.</p>
+            <p>At a design review in class, classmates tried the live site and gave me three things to work on: make the top tabs show which page you’re on, add more practice examples, and deal with hidden links. A link in an email can show one name and go somewhere else, and copying the email loses the real link. They suggested letting people forward emails to CheckFirst instead. That appealed to me, because I know how my grandparents use email and the scams they get there. I changed the tabs so the current one is filled in.</p>
+          </li>
+          <li>
+            <p class="date"><time datetime="2026-11-26">Nov 26</time></p>
+            <h3>Testing with older adults and caregivers</h3>
+            <p>A group of older adults, around 65 and up, and their caregivers tried practice mode and especially the message check, including following the copy instructions on their own.</p>
+            <ul>
+              <li>The older adults described feeling afraid whenever an unknown message arrives, and helpless because they can’t often ask their children.</li>
+              <li>Both groups liked practice mode most: it made them think and apply what they knew, with examples of scams they wouldn’t have thought of.</li>
+              <li>They found the step-by-step copy instructions beside the box helpful.</li>
+              <li>They don’t use email at all, so email forwarding moved from the plan to a stretch goal.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="date"><time datetime="2026-11-20">Nov 20</time>–<time datetime="2026-11-29">29</time></p>
+            <h3>Too much “Be careful”</h3>
+            <p>My mom tried CheckFirst with real messages from her bank. Real links kept getting “Be careful,” mostly just for being shortened. Her suggestion was that the website should check where a link goes, so the person doesn’t have to.</p>
+            <p>To fix it without guessing, I built a scam-tester: 38 real and scam messages, each checked 3 times. Then I made four changes, including having the server follow each link to where it really goes. The times a real message got an unneeded “Be careful” fell from 17 of 42 to 8 of 42, and no scam was ever missed.</p>
+          </li>
+          <li>
+            <p class="date"><time datetime="2026-11-30">Nov 30</time></p>
+            <h3>AI design review</h3>
+            <p>An AI review of the phone layout found the “Is this a scam?” card started 1,401px down the page. After the fixes it starts at 599px. It also caught that the advice sometimes included phone numbers, which a model could make up, so CheckFirst now never gives them.</p>
+          </li>
+          <!-- To add a beat, copy this:
+          <li>
+            <p class="date"><time datetime="2026-12-02">Dec 2</time></p>
+            <h3>Title</h3>
+            <p>What happened, and what changed because of it.</p>
+          </li>
+          -->
+        </ol>
+
+        <div class="gallery">
+          <figure>
+            <img src="images/[ASK ME: process photo file]" alt="[ASK ME: describe photo]" width="1600" height="1200" loading="lazy" decoding="async">
+            <figcaption>[ASK ME: caption]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="built" aria-labelledby="built-title">
+      <div class="wrap">
+        <h2 id="built-title">How it’s built</h2>
+        <p>CheckFirst is a FastAPI (Python) app with a plain HTML, CSS and JavaScript page, deployed with Docker on Railway. SQLModel stores data in Postgres (SQLite when running locally).</p>
+
+        <h3>What happens when you tap “Check this message”</h3>
+        <ol class="flow" aria-label="The steps of one check">
+          <li><strong>Your message</strong><span>Pasted on your phone</span></li>
+          <li><strong>Find links</strong><span>Up to 10 per message</span></li>
+          <li><strong>Follow links</strong><span>Header-only requests, at most 5 redirects, public addresses only</span></li>
+          <li><strong>Google Safe Browsing</strong><span>Checks the original and the final link</span></li>
+          <li><strong>Claude Haiku 4.5</strong><span>Returns a level, 2–3 reasons and one next step</span></li>
+        </ol>
+        <p>If Google flags any link, the answer is always Likely scam, whatever the model says. If the model or the link check fails, CheckFirst says so in plain words and never treats an unchecked link as fine.</p>
+
+        <h3>Privacy and safety</h3>
+        <ul class="plain-list">
+          <li>No accounts: a short random code saved on your phone keeps your recent checks and practice score.</li>
+          <li>The text of a checked message is never stored, only the time, the answer and a short topic.</li>
+          <li>The link follower never downloads or runs a page, sends no cookies, and refuses private and local addresses, even after a redirect.</li>
+          <li>API keys live in environment variables on the server, never in the code or the browser.</li>
+        </ul>
+
+        <h3>Cost</h3>
+        <p>A check uses about 1,650 tokens in and 190 out. Over 702 test checks run by the scam-tester, the model cost $1.73 in total: about a quarter of a cent per check, or roughly 400 checks per dollar.</p>
+
+        <h3>Working with AI</h3>
+        <p>I built CheckFirst with Claude Code, guided by two files: CLAUDE.md for the stack and rules, and CONTRACT.md for what the app must do. I also built a scam-tester subagent that runs the same 38 messages after every change, so I can see whether a change helps or hurts instead of finding out by chance.</p>
+
+        <p><a class="button button-secondary" href="https://github.com/iraje02/e190_final_project">View the code on GitHub</a></p>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title">About me</h2>
+        <p class="byline">Ishita Raje · Junior, Engineering · Harvey Mudd College, Class of 2028</p>
+        <p>I’m Ishita Raje, an Engineering student at Harvey Mudd College interested in building technologies at the intersection of hardware, computation, and the life sciences. My experience spans computational modeling, embedded systems, digital design, microfluidics, and hands-on prototyping. I enjoy working across disciplines to turn technical ideas into physical, testable systems. You can learn more about my work experience and projects on my <a href="https://www.linkedin.com/in/ishita-raje/">LinkedIn</a> and <a href="https://github.com/iraje02">GitHub</a>.</p>
+        <p>CheckFirst is personal for me. As my grandparents’ primary caregiver for 18 years, I could always help them with technology right away. After I moved away for college, that became extremely difficult, so I built something they could use on their own.</p>
+        <ul class="contact">
+          <li><a href="https://www.linkedin.com/in/ishita-raje/">LinkedIn</a></li>
+          <li><a href="https://github.com/iraje02">GitHub</a></li>
+          <li><a href="mailto:iraje@hmc.edu">iraje@hmc.edu</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>CheckFirst was built for E190BO: AI Amplified Prototyping at Harvey Mudd College, taught by Professors Brake and Tsai.</p>
+    </div>
+  </footer>
+</body>
+</html>
