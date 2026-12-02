@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" width="1200" height="830" role="img" aria-labelledby="t d">
+  <title id="t">How CheckFirst works</title>
+  <desc id="d">A phone sends a pasted message to the CheckFirst server on Railway. The server follows each link, asks Google Safe Browsing whether the links are dangerous, asks Claude Haiku 4.5 for a plain-language answer, saves a short record in Postgres without the message text, and sends the answer back to the phone. Below, the build workflow: Claude Code guided by CLAUDE.md and CONTRACT.md, a branch and reviewed pull request per change, and a scam-tester subagent.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f5b52"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #2b2a27; }
+      .h { font-size: 19px; font-weight: 700; }
+      .sub { font-size: 13px; fill: #6b665c; }
+      .b { font-size: 14px; }
+      .s { font-size: 13px; fill: #4a463f; }
+      .tag { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; }
+      .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .lab { font-size: 12.5px; fill: #5f5b52; font-style: italic; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="830" fill="#faf9f5"/>
+
+  <text x="30" y="42" class="h" style="font-size:24px">How CheckFirst works</text>
+  <text x="30" y="66" class="sub" style="font-size:14px">What happens when someone taps “Check this message,” and what each part is responsible for</text>
+
+  <!-- PHONE -->
+  <rect x="30" y="92" width="260" height="430" rx="30" fill="#ffffff" stroke="#4a6fa5" stroke-width="2"/>
+  <rect x="120" y="104" width="80" height="6" rx="3" fill="#c9d4e6"/>
+  <text x="52" y="146" class="h">Your phone</text>
+  <text x="52" y="166" class="sub">Plain HTML, CSS &amp; JavaScript</text>
+  <text x="52" y="166" class="sub" dy="18">No app, no account, no inbox access</text>
+  <text class="b">
+    <tspan x="52" y="222">• Paste a message, tap Check</tspan>
+    <tspan x="52" dy="28">• Practice: “Scam” or “Not a scam”</tspan>
+    <tspan x="52" dy="28">• Text-size slider</tspan>
+    <tspan x="52" dy="28">• Step-by-step copy instructions</tspan>
+  </text>
+  <line x1="52" y1="345" x2="268" y2="345" stroke="#e3ddd0"/>
+  <text x="52" y="372" class="tag" fill="#4a6fa5" style="fill:#4a6fa5">SHOWS THE ANSWER</text>
+  <text class="s">
+    <tspan x="52" y="396">One of three levels, 2–3 plain</tspan>
+    <tspan x="52" dy="19">reasons, and one next step.</tspan>
+    <tspan x="52" dy="27">If a check fails, it says so —</tspan>
+    <tspan x="52" dy="19">an unchecked link is never</tspan>
+    <tspan x="52" dy="19">called safe.</tspan>
+  </text>
+
+  <!-- arrows phone <-> server -->
+  <line x1="292" y1="250" x2="366" y2="250" stroke="#5f5b52" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="329" y="240" class="lab" text-anchor="middle">message</text>
+  <line x1="366" y1="330" x2="292" y2="330" stroke="#5f5b52" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="329" y="320" class="lab" text-anchor="middle">answer</text>
+
+  <!-- SERVER -->
+  <rect x="370" y="92" width="340" height="430" rx="14" fill="#eef2f8" stroke="#4a6fa5" stroke-width="2"/>
+  <text x="392" y="128" class="h">CheckFirst server</text>
+  <text x="392" y="148" class="sub">FastAPI (Python) · Docker on Railway</text>
+
+  <circle cx="403" cy="182" r="11" fill="#4a6fa5"/><text x="403" y="186" class="num" text-anchor="middle">1</text>
+  <text class="b"><tspan x="422" y="187">Finds up to 10 links in the message</tspan></text>
+
+  <circle cx="403" cy="222" r="11" fill="#4a6fa5"/><text x="403" y="226" class="num" text-anchor="middle">2</text>
+  <text class="b"><tspan x="422" y="227">Follows each link to see where it</tspan><tspan x="422" dy="19">really goes</tspan></text>
+  <text class="s"><tspan x="422" y="265">headers only · max 5 redirects · public</tspan><tspan x="422" dy="17">addresses only · never opens the page</tspan></text>
+
+  <circle cx="403" cy="306" r="11" fill="#c98a2b"/><text x="403" y="310" class="num" text-anchor="middle">3</text>
+  <text class="b"><tspan x="422" y="311">Asks Safe Browsing about the</tspan><tspan x="422" dy="19">original and the final link</tspan></text>
+
+  <circle cx="403" cy="368" r="11" fill="#c98a2b"/><text x="403" y="372" class="num" text-anchor="middle">4</text>
+  <text class="b"><tspan x="422" y="373">Asks Claude Haiku for the answer</tspan></text>
+  <text class="s"><tspan x="422" y="391">A flagged link is always “Likely scam”</tspan></text>
+
+  <circle cx="403" cy="422" r="11" fill="#3f8a5a"/><text x="403" y="426" class="num" text-anchor="middle">5</text>
+  <text class="b"><tspan x="422" y="427">Saves the time, answer and topic</tspan></text>
+  <text class="s"><tspan x="422" y="445">never the message itself</tspan></text>
+
+  <line x1="392" y1="470" x2="690" y2="470" stroke="#cfd8e6"/>
+  <text class="s"><tspan x="392" y="492">API keys live in environment variables.</tspan><tspan x="392" dy="18">Practice questions come from a reviewed bank.</tspan></text>
+
+  <!-- arrows server <-> right -->
+  <line x1="712" y1="165" x2="786" y2="165" stroke="#5f5b52" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <line x1="712" y1="320" x2="786" y2="320" stroke="#5f5b52" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <line x1="712" y1="480" x2="786" y2="480" stroke="#5f5b52" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <!-- SAFE BROWSING -->
+  <rect x="790" y="92" width="380" height="140" rx="14" fill="#fbf2e4" stroke="#c98a2b" stroke-width="2"/>
+  <text x="812" y="118" class="tag" style="fill:#a46b16">NEW API · THE LINK CHECK</text>
+  <text x="812" y="144" class="h">Google Safe Browsing</text>
+  <text class="b"><tspan x="812" y="172">Is this web address on Google’s list of</tspan><tspan x="812" dy="20">phishing or malware sites?</tspan></text>
+  <text class="s"><tspan x="812" y="214">Returns: flagged or not flagged</tspan></text>
+
+  <!-- HAIKU -->
+  <rect x="790" y="250" width="380" height="160" rx="14" fill="#fbf2e4" stroke="#c98a2b" stroke-width="2"/>
+  <text x="812" y="276" class="tag" style="fill:#a46b16">LLM · THE JUDGMENT</text>
+  <text x="812" y="302" class="h">Claude Haiku 4.5</text>
+  <text class="b"><tspan x="812" y="328">Reads the message and the link results.</tspan><tspan x="812" dy="20">Returns a level, 2–3 plain reasons and</tspan><tspan x="812" dy="20">one next step — never a phone number.</tspan></text>
+  <text class="s"><tspan x="812" y="392">≈1,650 tokens in · 190 out · ≈ $0.0025 a check</tspan></text>
+
+  <!-- POSTGRES -->
+  <rect x="790" y="424" width="380" height="114" rx="14" fill="#e9f3ec" stroke="#3f8a5a" stroke-width="2"/>
+  <text x="812" y="450" class="tag" style="fill:#2f6d46">DATABASE · ON RAILWAY</text>
+  <text x="812" y="476" class="h">Postgres</text>
+  <text class="s"><tspan x="812" y="501">Recent checks and practice scores, tied to a</tspan><tspan x="812" y="520">random code on the phone. No accounts.</tspan></text>
+
+  <!-- BUILD BAND -->
+  <rect x="30" y="552" width="1140" height="250" rx="14" fill="#f1eee6" stroke="#d9d4c7" stroke-width="1.5"/>
+  <text x="52" y="586" class="h">How it was built</text>
+  <text x="52" y="607" class="sub">Claude Code wrote the code; I planned each change, reviewed every pull request, and tested with real people.</text>
+
+  <rect x="52" y="626" width="258" height="152" rx="12" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="70" y="656" class="b" style="font-weight:700">CLAUDE.md</text>
+  <text class="s"><tspan x="70" y="680">The stack and the rules the</tspan><tspan x="70" dy="19">agent must follow. It grew</tspan><tspan x="70" dy="19">each time the agent made</tspan><tspan x="70" dy="19">a mistake.</tspan></text>
+
+  <rect x="328" y="626" width="258" height="152" rx="12" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="346" y="656" class="b" style="font-weight:700">CONTRACT.md</text>
+  <text class="s"><tspan x="346" y="680">What CheckFirst must always</tspan><tspan x="346" dy="19">do: never call a message</tspan><tspan x="346" dy="19">“safe,” never store message</tspan><tspan x="346" dy="19">text, say so when a check fails.</tspan></text>
+
+  <rect x="604" y="626" width="258" height="152" rx="12" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="622" y="656" class="b" style="font-weight:700">A branch + PR per change</text>
+  <text class="s"><tspan x="622" y="680">Each slice of work goes on</tspan><tspan x="622" dy="19">its own branch and is merged</tspan><tspan x="622" dy="19">only after I read the pull</tspan><tspan x="622" dy="19">request.</tspan></text>
+
+  <rect x="880" y="626" width="270" height="152" rx="12" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="898" y="656" class="b" style="font-weight:700">scam-tester subagent</text>
+  <text class="s"><tspan x="898" y="680">Runs 38 real and scam messages,</tspan><tspan x="898" dy="19">3 times each, after every change,</tspan><tspan x="898" dy="19">so I can see if it helped. It may</tspan><tspan x="898" dy="19">never edit code to raise its score.</tspan></text>
+</svg>

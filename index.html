@@ -162,6 +162,13 @@
         <h2 id="built-title">How it’s built</h2>
         <p>CheckFirst is a FastAPI (Python) app with a plain HTML, CSS and JavaScript page, deployed with Docker on Railway. SQLModel stores data in Postgres (SQLite when running locally).</p>
 
+        <figure class="diagram">
+          <a href="images/checkfirst-architecture.svg" target="_blank">
+            <img src="images/checkfirst-architecture.svg" alt="Diagram: the phone sends a message to the CheckFirst server, which follows each link, checks it with Google Safe Browsing, asks Claude Haiku 4.5 for an answer, saves a short record in Postgres without the message, and sends the answer back." width="1200" height="830" loading="lazy" decoding="async">
+          </a>
+          <figcaption>How a check works, and how CheckFirst was built with Claude Code.</figcaption>
+        </figure>
+
         <h3>What happens when you tap “Check this message”</h3>
         <ol class="flow" aria-label="The steps of one check">
           <li><strong>Your message</strong><span>Pasted on your phone</span></li>

@@ -215,6 +215,16 @@ blockquote footer { color: var(--muted); font-size: 0.95rem; }
 .plain-list { padding-left: 1.25rem; max-width: 65ch; }
 .plain-list li { margin-bottom: 0.4em; }
 
+/* How it's built: architecture diagram */
+.diagram { margin: 2rem 0; }
+.diagram a { display: block; }
+.diagram img {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+}
+
 /* Process timeline */
 .timeline {
   list-style: none;
