@@ -5,16 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CheckFirst Portfolio Site</title>
   <meta name="description" content="A phone-friendly web page that helps older adults tell whether a text or email is a scam, and practice spotting scams safely.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="hero">
+  <header class="hero" id="top" tabindex="-1">
     <div class="wrap">
-      <h1>CheckFirst</h1>
+      <div class="brand">
+        <img class="brand-logo" src="checkfirst-portfolio-logo.svg" alt="" width="64" height="64">
+        <h1>CheckFirst</h1>
+      </div>
+      <p class="project-line"><span class="pill">Project</span> <span>by Ishita Raje · Harvey Mudd College</span></p>
       <p class="pitch">A phone-friendly web page that helps older adults tell whether a text or email is a scam, and practice spotting scams safely.</p>
-      <a class="button" href="https://e190finalproject-production.up.railway.app">Try the live app</a>
+      <p class="cta-row"><a class="button button-cta" href="https://e190finalproject-production.up.railway.app">Try the live app</a></p>
     </div>
   </header>
 
@@ -201,6 +209,14 @@
           <li><a href="https://github.com/iraje02">GitHub</a></li>
           <li><a href="mailto:iraje@hmc.edu">iraje@hmc.edu</a></li>
         </ul>
+      </div>
+    </section>
+
+    <section id="back-to-top" class="back-to-top" aria-labelledby="back-to-top-title">
+      <div class="wrap">
+        <h2 id="back-to-top-title">Ready to check it out?</h2>
+        <p>Head back up to try the live app.</p>
+        <a class="button-outline" href="#top"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>Back to top</a>
       </div>
     </section>
   </main>
