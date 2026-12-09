@@ -224,7 +224,7 @@ section { padding: 4rem 0; border-top: 1px solid var(--border); }
   border: 2px solid var(--accent);
 }
 
-/* How it's built: architecture diagram */
+/* How it's built: diagram */
 .diagram { margin: 2rem 0; }
 .diagram a { display: block; }
 .diagram img {
