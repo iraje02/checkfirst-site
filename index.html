@@ -45,7 +45,8 @@
     <section id="problem" aria-labelledby="problem-title">
       <div class="wrap">
         <h2 id="problem-title">The problem</h2>
-        <p>Older adults, especially those living alone or far from family, are top targets for scam texts and emails. When one arrives, the people they’d normally ask aren’t always around. Spam filters catch some, but they work silently and aren’t built for older users.</p>
+        <p>Older adults, especially those living alone or far from family, are top targets for scam texts and emails. When one arrives, the people they’d normally ask aren’t always around. Spam filters catch some, but they work silently, aren’t built for older users, or ask for broad access to the phone and its data.</p>
+        <p>CheckFirst aims to take away the fear and paranoia these scams cause, and to build digital literacy along the way.</p>
 
         <dl class="stats">
           <div>
@@ -77,22 +78,22 @@
           <li>
             <img src="images/step-paste.jpg" alt="CheckFirst on a phone: a Paste the message here card with a How do I copy a message? drop-down open, showing four numbered steps for copying a text message, above an empty paste box and a Paste what I copied button." width="640" height="1387" loading="lazy" decoding="async">
             <h3>Paste the message</h3>
-            <p>Copy a suspicious text or email and paste it in.</p>
+            <p>Copy a suspicious text or email and paste it in. A “How do I copy a message?” drop-down shows the steps for a text or an email.</p>
           </li>
           <li>
             <img src="images/step-answer.jpg" alt="A result reading No warning signs found, with the note That doesn't mean it's safe for sure, followed by numbered reasons: the message is a promotion from H&amp;M, and the shortened link goes to H&amp;M's official website." width="640" height="1387" loading="lazy" decoding="async">
             <h3>Get a clear answer</h3>
-            <p>Likely scam, Be careful or No warning signs found, with 2–3 reasons and one next step.</p>
+            <p>Likely scam, Be careful or No warning signs found, with 2–3 reasons in plain words and one safe next step. It never says a message is “safe” and never gives out a phone number. Instead it points you to the company’s own app, or the number on your card or a bill.</p>
           </li>
           <li>
             <img src="images/step-links.jpg" alt="The link check for a shortened H&amp;M link, noting Google hasn't flagged this link yet and new scam links often aren't listed, followed by a What to do card advising opening H&amp;M's official app or website instead of tapping the link." width="640" height="1387" loading="lazy" decoding="async">
             <h3>Links are checked for you</h3>
-            <p>CheckFirst follows each link and checks it with Google Safe Browsing, so you never tap it.</p>
+            <p>CheckFirst follows each link to see where it really goes, so you never have to tap it. It only asks for the link’s headers and never opens the page. If Google Safe Browsing flags the link or where it ends up, the answer is always Likely scam.</p>
           </li>
           <li>
             <img src="images/step-practice.jpg" alt="A practice email about a monthly bank statement, answered correctly: You got it! This one is real. It doesn't rush you, ask for anything or include a link to tap." width="640" height="1387" loading="lazy" decoding="async">
             <h3>Practice spotting scams</h3>
-            <p>Decide whether example messages are scams and see which warning signs you missed.</p>
+            <p>Answer “Scam” or “Not a scam” on 48 example messages based on the FBI’s list of scams that target older adults. You’ll see which warning signs you caught or missed, and the kind of message you most often miss.</p>
           </li>
         </ol>
       </div>
@@ -108,7 +109,7 @@
             <p class="date"><time datetime="2026-10-29">Oct 29</time></p>
             <h3>Paper sketch</h3>
             <img src="images/process-sketch.jpg" alt="Three hand-drawn phone screens: a home page asking What do you need help with? with buttons for Check text or email, Ask tech question and Practice for scams; a scam check page with a Paste message box and a How to copy/paste link; and a result reading Strong warning signs, with reasons and a What to do line." width="900" height="463" loading="lazy" decoding="async">
-            <p>I wanted to build something my grandparents, a 16-hour flight away, could use without me. My first sketch had three parts: check a message, ask a tech question, and practice.</p>
+            <p>I wanted to build something my own grandparents would use. They live a 16-hour flight away, and since I left for college I can’t help them with technology the way I used to. My first sketch had three parts: check a message, ask a tech question, and practice.</p>
           </li>
           <li>
             <p class="date"><time datetime="2026-11-04">Nov 4</time></p>
@@ -129,13 +130,14 @@
                 <figcaption>After</figcaption>
               </figure>
             </div>
-            <p>Older adults at Thanksgiving couldn’t find the copy-paste help, so I moved it into a drop-down above the paste box.</p>
+            <p>Older adults at Thanksgiving couldn’t find the copy-paste help, so I moved it into a drop-down above the paste box. On a phone, the box now starts at 530px instead of 1,045px. They liked practice mode most, so I grew it from 12 to 48 messages.</p>
           </li>
           <li>
             <p class="date"><time datetime="2026-12-08">Dec 8</time></p>
             <h3>The version I shipped</h3>
             <img class="phone-shot" src="images/step-answer.jpg" alt="The shipped CheckFirst result: No warning signs found, with numbered reasons explaining that the message is an H&amp;M promotion." width="640" height="1387" loading="lazy" decoding="async">
             <p>This is the version I shipped. The steps are under <a href="#how-it-works">How it works</a>.</p>
+            <p>Before shipping, I fixed real messages getting an unneeded “Be careful”. My mom’s bank links were flagged just for being shortened, so the server now follows each link to where it really goes. My scam-tester measured each fix: unneeded warnings fell from 17 of 42 checks to 8 of 42, and later from 9 of 40 to 5 of 45. No scam was ever missed.</p>
           </li>
         </ol>
       </div>
@@ -144,7 +146,7 @@
     <section id="built" aria-labelledby="built-title">
       <div class="wrap">
         <h2 id="built-title">How it’s built</h2>
-        <p>CheckFirst is a FastAPI (Python) app with a plain HTML, CSS and JavaScript page, running on Railway with Postgres. The new API is Google Safe Browsing: if it flags a link, the answer is always Likely scam, whatever the model says. I built it with Claude Code, reviewing its pull requests myself, guided by a CLAUDE.md, and with a scam-tester subagent that reruns 38 real and scam messages after every change.</p>
+        <p>CheckFirst is a FastAPI (Python) app with a plain HTML, CSS and JavaScript page, running on Railway with Postgres. The new API is Google Safe Browsing: if it flags a link, the answer is always Likely scam, whatever the model says. If the model or the link check fails, CheckFirst says so in plain words and never treats an unchecked link as fine. I built it with Claude Code, reviewing its pull requests myself, guided by a CLAUDE.md for the stack and rules and a CONTRACT.md for what the app must do, and with a scam-tester subagent that reruns 38 real and scam messages after every change.</p>
 
         <figure class="diagram">
           <a href="images/checkfirst-architecture.svg" target="_blank">
@@ -153,8 +155,8 @@
           <figcaption>How a check works, and how CheckFirst was built with Claude Code.</figcaption>
         </figure>
 
-        <p><strong>Privacy:</strong> no accounts, and the text of a message is never saved.</p>
-        <p><strong>Cost:</strong> about a quarter of a cent per check.</p>
+        <p><strong>Privacy:</strong> no accounts and no access to your phone, inbox or contacts. The text of a message is never saved, only the time, the answer and a short topic, like “Text about a package.”</p>
+        <p><strong>Cost:</strong> about a quarter of a cent per check. 702 test checks cost $1.73 in total.</p>
 
         <p><a class="button button-secondary" href="https://github.com/iraje02/e190_final_project">View the code on GitHub</a></p>
       </div>
@@ -165,6 +167,7 @@
         <h2 id="about-title">About me</h2>
         <p class="byline">Ishita Raje · Junior, Engineering · Harvey Mudd College, Class of 2028</p>
         <p>I’m an Engineering student interested in building technology at the intersection of hardware, computation and the life sciences.</p>
+        <p>CheckFirst is personal for me. As my grandparents’ primary caregiver for 18 years, I could always help them with technology right away. After I moved away for college, that became extremely difficult, so I built something they could use on their own.</p>
         <ul class="contact">
           <li><a href="https://www.linkedin.com/in/ishita-raje/">LinkedIn</a></li>
           <li><a href="https://github.com/iraje02">GitHub</a></li>
