@@ -149,10 +149,10 @@
         <p>CheckFirst is a FastAPI (Python) app with a plain HTML, CSS and JavaScript page, running on Railway with Postgres. The new API is Google Safe Browsing: if it flags a link, the answer is always Likely scam, whatever the model says. If the model or the link check fails, CheckFirst says so in plain words and never treats an unchecked link as fine. I built it with Claude Code, reviewing its pull requests myself, guided by a CLAUDE.md for the stack and rules and a CONTRACT.md for what the app must do, and with a scam-tester subagent that reruns 38 real and scam messages after every change.</p>
 
         <figure class="diagram">
-          <a href="images/checkfirst-architecture.svg" target="_blank">
-            <img src="images/checkfirst-architecture.svg" alt="Diagram: the phone sends a message to the CheckFirst server, which follows each link, checks it with Google Safe Browsing, asks Claude Haiku 4.5 for an answer, saves a short record in Postgres without the message, and sends the answer back." width="1200" height="830" loading="lazy" decoding="async">
+          <a href="images/checkfirst-how-it-works.svg" target="_blank">
+            <img src="images/checkfirst-how-it-works.svg" alt="Diagram of how CheckFirst works in four steps: 1, paste a message on your phone and tap Check; 2, each link is followed to where it really goes and checked with Google Safe Browsing; 3, Claude reads the message and the link results for scam signs; 4, you get a clear answer with 2–3 plain reasons and one next step. A bar below says your message is never saved, no account is needed, and there is no access to your inbox or texts." width="1200" height="480" loading="lazy" decoding="async">
           </a>
-          <figcaption>How a check works, and how CheckFirst was built with Claude Code.</figcaption>
+          <figcaption>How a check works.</figcaption>
         </figure>
 
         <p><strong>Privacy:</strong> no accounts and no access to your phone, inbox or contacts. The text of a message is never saved, only the time, the answer and a short topic, like “Text about a package.”</p>
